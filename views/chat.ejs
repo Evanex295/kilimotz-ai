@@ -1,0 +1,63 @@
+<%- include('partials/header', {title:'Mshauri wa Kilimo', page:'chat'}) %>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>💬 Mshauri wa <span class="gold">KilimoTZ AI</span></h1>
+    <p>Uliza chochote kuhusu kilimo chako kwa Kiswahili. AI ya kweli itakujibu kwa sekunde chache.</p>
+  </div>
+
+  <div class="chat-layout">
+    <div class="chat-sidebar">
+      <div class="sidebar-title">Maswali ya Haraka</div>
+      <button class="quick-q" onclick="quickAsk('Nipande mahindi lini Iringa? Mvua inaanza lini?')">🌽 Wakati wa kupanda mahindi</button>
+      <button class="quick-q" onclick="quickAsk('Ninahitaji mbolea ngapi kwa ekari moja ya mahindi?')">🧪 Kiasi cha mbolea</button>
+      <button class="quick-q" onclick="quickAsk('Bei ya mahindi soko la Kariakoo leo ni ngapi?')">💰 Bei za soko</button>
+      <button class="quick-q" onclick="quickAsk('Majani ya mahindi yangu yanageuka njano. Tatizo ni nini?')">🍃 Majani ya njano</button>
+      <button class="quick-q" onclick="quickAsk('Ninaweza kupata mkopo wa kilimo vipi? Benki zinataka nini?')">🏦 Mikopo ya kilimo</button>
+      <button class="quick-q" onclick="quickAsk('Ninataka kupanda nyanya. Nianzie wapi?')">🍅 Kupanda nyanya</button>
+      <div class="sidebar-note">
+        <strong>💡 Kidokezo:</strong> Taja mkoa wako na aina ya zao kwa jibu sahihi zaidi.
+      </div>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="chat-avatar">🌱</div>
+        <div>
+          <div class="chat-name">KilimoTZ AI</div>
+          <div class="chat-status" id="chatStatus">● Tayari kukusaidia</div>
+        </div>
+        <button class="clear-btn" onclick="clearChat()">🗑️ Anza upya</button>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="msg ai">
+          <div class="msg-avatar">🌱</div>
+          <div class="msg-bubble">
+            Habari! Mimi ni <strong>KilimoTZ AI</strong> — mshauri wako wa kilimo Tanzania. 🌿<br><br>
+            Niambie kuhusu shamba lako na nitakusaidia kufanya maamuzi sahihi. Unaweza kuniuliza kuhusu:<br>
+            • Wakati wa kupanda na mbegu bora<br>
+            • Mbolea na virutubisho sahihi<br>
+            • Magonjwa ya mimea na tiba<br>
+            • Bei za masoko Tanzania<br>
+            • Mikopo ya kilimo
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="input-wrap">
+          <textarea id="userInput" placeholder="Andika swali lako hapa... (mfano: Nipande mahindi lini Morogoro?)" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+          <button type="button" class="voice-chat-btn" id="voiceChatBtn" onclick="startVoiceChat()" title="Ongea">🎤</button><button class="send-btn" id="sendBtn" onclick="sendMessage()"><button class="send-btn" id="sendBtn" onclick="sendMessage()">&#10148;</button>#10148;</button>
+        </div>
+        <div class="voice-status" id="voiceChatStatus" style="font-size:0.75rem;color:#666;margin-top:4px;min-height:18px"></div><div class="input-hint">Bonyeza Enter kutuma · 🎤 ongea · Shift+Enter mstari mpya</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+<script src="/js/voice.js"></script>
+<script src="/js/chat.js"></script>
+</body>
+</html>

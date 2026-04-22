@@ -1,0 +1,249 @@
+<%- include('partials/header', {title:'Shamba Langu', page:'shamba'}) %>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>🌾 Shamba <span class="gold">Langu</span></h1>
+    <p>Jaza data za kitaalamu za shamba lako. Data hizi zitabaki kwenye kifaa chako na kusaidia AI kukupa ushauri sahihi zaidi.</p>
+  </div>
+
+  <div class="shamba-layout">
+    <!-- FOMU -->
+    <div class="shamba-form-card">
+
+      <div class="form-section-title">👤 Taarifa za Msingi</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Jina la Mkulima *</label>
+          <input type="text" id="s_jina" placeholder="Juma Hassan">
+        </div>
+        <div class="form-group">
+          <label>Jina la Shamba</label>
+          <input type="text" id="s_shamba_jina" placeholder="Shamba la Mto Ruaha">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Mkoa *</label>
+          <select id="s_mkoa">
+            <option value="Iringa">Iringa</option>
+            <option value="Arusha">Arusha</option>
+            <option value="Mbeya">Mbeya</option>
+            <option value="Morogoro">Morogoro</option>
+            <option value="Dodoma">Dodoma</option>
+            <option value="Kilimanjaro">Kilimanjaro</option>
+            <option value="Ruvuma">Ruvuma</option>
+            <option value="Mwanza">Mwanza</option>
+            <option value="Tanga">Tanga</option>
+            <option value="Dar es Salaam">Dar es Salaam</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Wilaya</label>
+          <input type="text" id="s_wilaya" placeholder="Mfano: Kilolo">
+        </div>
+      </div>
+
+      <div class="form-section-title">🌽 Data za Zao</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Zao Kuu *</label>
+          <select id="s_zao">
+            <option value="Mahindi">🌽 Mahindi</option>
+            <option value="Mpunga">🌾 Mpunga</option>
+            <option value="Maharage">🫘 Maharage</option>
+            <option value="Nyanya">🍅 Nyanya</option>
+            <option value="Viazi">🥔 Viazi</option>
+            <option value="Ndizi">🍌 Ndizi</option>
+            <option value="Kahawa">☕ Kahawa</option>
+            <option value="Alizeti">🌻 Alizeti</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Aina ya Mbegu</label>
+          <input type="text" id="s_mbegu" placeholder="Mfano: SC403, DK8031, SEEDCO">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ukubwa wa Shamba (Ekari) *</label>
+          <input type="number" id="s_ekari" step="0.5" min="0.5" placeholder="2.5">
+        </div>
+        <div class="form-group">
+          <label>Msimu wa Kupanda</label>
+          <select id="s_msimu">
+            <option>Masika (Machi - Juni)</option>
+            <option>Vuli (Oktoba - Januari)</option>
+            <option>Mwaka Mzima (Umwagiliaji)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-title">🧪 Data za Kitaalamu za Udongo</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>pH ya Udongo</label>
+          <input type="number" id="s_ph" step="0.1" min="4" max="9" placeholder="6.2">
+          <div class="field-hint">Kawaida 5.5 - 7.0 ni bora kwa mahindi</div>
+        </div>
+        <div class="form-group">
+          <label>Aina ya Udongo</label>
+          <select id="s_udongo">
+            <option>Tifutifu (Loam)</option>
+            <option>Mfinyanzi (Clay)</option>
+            <option>Mchanga (Sandy)</option>
+            <option>Mfinyanzi-Tifutifu (Clay Loam)</option>
+            <option>Mchanga-Tifutifu (Sandy Loam)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Kiwango cha Nitrojeni (N)</label>
+          <select id="s_nitrojeni">
+            <option>Chini sana (< 0.1%)</option>
+            <option>Chini (0.1 - 0.15%)</option>
+            <option>Wastani (0.15 - 0.25%)</option>
+            <option>Juu (> 0.25%)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Kiwango cha Fosforasi (P)</label>
+          <select id="s_fosforasi">
+            <option>Chini sana (< 10 ppm)</option>
+            <option>Chini (10 - 20 ppm)</option>
+            <option>Wastani (20 - 40 ppm)</option>
+            <option>Juu (> 40 ppm)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Kiwango cha Potasiamu (K)</label>
+          <select id="s_potasiamu">
+            <option>Chini (< 100 ppm)</option>
+            <option>Wastani (100 - 200 ppm)</option>
+            <option>Juu (> 200 ppm)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Uwezo wa Udongo Kushikilia Maji</label>
+          <select id="s_maji">
+            <option>Mzuri sana</option>
+            <option>Wastani</option>
+            <option>Mbaya (Maji yanapita haraka)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-title">💧 Umwagiliaji na Mbolea</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Aina ya Umwagiliaji</label>
+          <select id="s_umwagiliaji">
+            <option>Mvua ya asili tu</option>
+            <option>Mfereji wa mto</option>
+            <option>Matone (Drip irrigation)</option>
+            <option>Sprinkler</option>
+            <option>Mseto</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mbolea Inayotumiwa</label>
+          <input type="text" id="s_mbolea" placeholder="Mfano: CAN + DAP, UREA">
+        </div>
+      </div>
+
+      <div class="form-section-title">📊 Historia ya Mavuno (Miaka 3 Iliyopita)</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Mwaka 2023/24 (tani/ekari)</label>
+          <input type="number" id="s_mv1" step="0.1" placeholder="1.5">
+        </div>
+        <div class="form-group">
+          <label>Mwaka 2024/25 (tani/ekari)</label>
+          <input type="number" id="s_mv2" step="0.1" placeholder="1.8">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Gharama za Msimu Uliopita (TZS)</label>
+          <input type="number" id="s_gharama" placeholder="1500000">
+        </div>
+        <div class="form-group">
+          <label>Mapato ya Msimu Uliopita (TZS)</label>
+          <input type="number" id="s_mapato" placeholder="3200000">
+        </div>
+      </div>
+
+      <div class="form-section-title">📅 Kalenda ya Shamba - Mwezi hadi Mwezi</div>
+      <div class="monthly-grid" id="monthlyGrid">
+        <!-- Populated by JS -->
+      </div>
+
+      <button class="btn-primary full-width" onclick="saveShamba()" style="margin-top:2rem">
+        💾 Hifadhi Data za Shamba
+      </button>
+    </div>
+
+    <!-- PREVIEW PANEL -->
+    <div class="shamba-preview-card">
+      <div class="preview-header">
+        <h3>📋 Muhtasari wa Shamba Lako</h3>
+        <div class="preview-badge" id="previewBadge">Haijahifadhiwa</div>
+      </div>
+
+      <div id="shambaEmpty" class="preview-empty">
+        <div style="font-size:3rem;margin-bottom:1rem">🌾</div>
+        <p>Jaza data za shamba lako kushoto — muhtasari utaonekana hapa.</p>
+      </div>
+
+      <div id="shambaSummary" style="display:none">
+        <div class="summary-hero-img">
+          <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=400&q=80" alt="Shamba" id="shambaImg" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:1rem">
+        </div>
+        <div class="summary-grid">
+          <div class="summary-item"><span class="s-label">Mkulima</span><span class="s-val" id="sum_jina">--</span></div>
+          <div class="summary-item"><span class="s-label">Shamba</span><span class="s-val" id="sum_shamba">--</span></div>
+          <div class="summary-item"><span class="s-label">Mkoa</span><span class="s-val" id="sum_mkoa">--</span></div>
+          <div class="summary-item"><span class="s-label">Zao</span><span class="s-val" id="sum_zao">--</span></div>
+          <div class="summary-item"><span class="s-label">Ekari</span><span class="s-val" id="sum_ekari">--</span></div>
+          <div class="summary-item"><span class="s-label">pH</span><span class="s-val" id="sum_ph">--</span></div>
+          <div class="summary-item"><span class="s-label">Udongo</span><span class="s-val" id="sum_udongo">--</span></div>
+          <div class="summary-item"><span class="s-label">Umwagiliaji</span><span class="s-val" id="sum_umwagiliaji">--</span></div>
+        </div>
+
+        <div class="ph-meter" id="phMeter" style="margin:1.5rem 0">
+          <div class="ph-label">pH ya Udongo</div>
+          <div class="ph-bar">
+            <div class="ph-fill" id="phFill"></div>
+            <div class="ph-marker" id="phMarker"></div>
+          </div>
+          <div class="ph-scale"><span>4 Asidi</span><span>7 Wastani</span><span>9 Alkali</span></div>
+        </div>
+
+        <div class="ai-shamba-advice" id="aiShambaAdvice">
+          <div class="ai-card-header"><span>🌱</span><span>Ushauri wa AI kwa Shamba Lako</span></div>
+          <div id="aiShambaText" style="padding:1rem;font-size:0.85rem;line-height:1.7;color:rgba(255,255,255,0.85)">
+            Hifadhi data za shamba ili upate ushauri...
+          </div>
+        </div>
+
+        <div class="mavuno-chart" style="margin-top:1.5rem">
+          <div class="chart-title">📈 Historia ya Mavuno</div>
+          <div class="bar-chart-wrap" id="mavunoChart"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem">
+        <a href="/chat" class="btn-primary full-width" style="display:block;text-align:center">
+          💬 Zungumza na AI Kuhusu Shamba Lako →
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+<script src="/js/shamba.js"></script>
+</body>
+</html>

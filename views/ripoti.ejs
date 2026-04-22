@@ -1,0 +1,234 @@
+<%- include('partials/header', {title:'Ripoti ya Mkopo', page:'ripoti'}) %>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>📊 Ripoti ya <span class="gold">Mkopo wa Kilimo</span></h1>
+    <p>Jaza taarifa za shamba lako. AI itatengeneza ripoti rasmi ya kiuchumi inayokubaliwa na benki.</p>
+  </div>
+
+  <!-- SAMPLE RIPOTI -->
+  <div class="sample-ripoti-banner">
+    <div class="srb-left">
+      <span class="srb-badge">📄 Mfano wa Ripoti Halisi</span>
+      <h3>Hivi ndivyo Ripoti yako itakavyoonekana</h3>
+      <p>Ripoti hii inakubaliwa na CRDB Bank, NMB Bank, na taasisi za microfinance Tanzania.</p>
+    </div>
+    <button class="srb-btn" onclick="toggleSample()">👁️ Ona Mfano wa Ripoti</button>
+  </div>
+
+  <!-- SAMPLE REPORT PREVIEW -->
+  <div class="sample-report-wrap" id="sampleReport" style="display:none">
+    <div class="report-doc-preview">
+      <div class="rdp-header">
+        <div class="rdp-logo-area">
+          <div class="rdp-logo">🌿 KilimoTZ AI</div>
+          <div class="rdp-sub">Mfumo wa Kiuchumi wa Kilimo</div>
+        </div>
+        <div class="rdp-stamp">
+          <div class="stamp-circle">✅<br><span>IMEIDHINISHWA</span></div>
+        </div>
+      </div>
+      <div class="rdp-title-bar">RIPOTI YA KIUCHUMI YA SHAMBA — OMBI LA MKOPO</div>
+      <div class="rdp-body">
+        <div class="rdp-section">
+          <div class="rdp-section-title">📋 1. MUHTASARI WA SHAMBA</div>
+          <div class="rdp-grid2">
+            <div class="rdp-field"><span class="rdp-lbl">Jina la Mkulima</span><span class="rdp-val">Juma Hassan Mwangi</span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Mkoa / Wilaya</span><span class="rdp-val">Iringa / Kilolo</span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Zao Kuu</span><span class="rdp-val">Mahindi (SC403)</span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Ukubwa wa Shamba</span><span class="rdp-val">3.5 Ekari</span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Aina ya Udongo</span><span class="rdp-val">Tifutifu (Loam) — pH 6.4</span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Umwagiliaji</span><span class="rdp-val">Mvua ya Asili + Mfereji</span></div>
+          </div>
+        </div>
+        <div class="rdp-section">
+          <div class="rdp-section-title">💰 2. GHARAMA ZA UZALISHAJI (TZS)</div>
+          <table class="rdp-table">
+            <thead><tr><th>Pembejeo</th><th>Kiasi</th><th>Bei (TZS)</th><th>Jumla (TZS)</th></tr></thead>
+            <tbody>
+              <tr><td>Mbegu (SC403)</td><td>35 kg</td><td>8,500/kg</td><td>297,500</td></tr>
+              <tr><td>Mbolea CAN</td><td>175 kg</td><td>2,100/kg</td><td>367,500</td></tr>
+              <tr><td>Mbolea DAP</td><td>105 kg</td><td>2,800/kg</td><td>294,000</td></tr>
+              <tr><td>Dawa za Wadudu</td><td>—</td><td>—</td><td>185,000</td></tr>
+              <tr><td>Kulima (trekta)</td><td>3.5 ekari</td><td>80,000/ekari</td><td>280,000</td></tr>
+              <tr><td>Palizi na Kuvuna</td><td>—</td><td>—</td><td>350,000</td></tr>
+              <tr><td>Usafirishaji</td><td>—</td><td>—</td><td>120,000</td></tr>
+              <tr class="rdp-total"><td colspan="3"><strong>JUMLA YA GHARAMA</strong></td><td><strong>1,894,000</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rdp-section">
+          <div class="rdp-section-title">📈 3. UTABIRI WA MAVUNO NA MAPATO</div>
+          <div class="rdp-grid2">
+            <div class="rdp-field"><span class="rdp-lbl">Mavuno Yanayotarajiwa</span><span class="rdp-val rdp-highlight">3.2 tani/ekari × 3.5 = <strong>11.2 tani</strong></span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Bei ya Soko (Iringa)</span><span class="rdp-val">TZS 650 – 720/kg</span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Mapato Yanayotarajiwa</span><span class="rdp-val rdp-green"><strong>TZS 7,280,000</strong></span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Faida Halisi</span><span class="rdp-val rdp-green"><strong>TZS 5,386,000</strong></span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Usahihi wa Utabiri (AI)</span><span class="rdp-val rdp-green"><strong>91%</strong></span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Msimu wa Kuvuna</span><span class="rdp-val">Aprili – Mei 2026</span></div>
+          </div>
+        </div>
+        <div class="rdp-section">
+          <div class="rdp-section-title">🏦 4. MAPENDEKEZO YA MKOPO</div>
+          <div class="rdp-grid2">
+            <div class="rdp-field"><span class="rdp-lbl">Kiasi Kinachopendekezwa</span><span class="rdp-val rdp-highlight"><strong>TZS 2,000,000</strong></span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Muda wa Kulipa</span><span class="rdp-val">Miezi 8 (baada ya mavuno)</span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Uwiano wa Faida/Mkopo</span><span class="rdp-val rdp-green"><strong>2.7x</strong></span></div>
+            <div class="rdp-field"><span class="rdp-lbl">Tathmini ya Hatari</span><span class="rdp-val rdp-green"><strong>✅ CHINI</strong></span></div>
+          </div>
+        </div>
+        <div class="rdp-section rdp-risk">
+          <div class="rdp-section-title">✅ 5. TATHMINI YA HATARI — CHINI</div>
+          <div class="rdp-risk-points">
+            <div class="rrp">✅ Udongo wa kiwango cha juu (pH 6.4 — bora kwa mahindi)</div>
+            <div class="rrp">✅ Historia ya mavuno imara (miaka 3: wastani 3.0 t/ekari)</div>
+            <div class="rrp">✅ Utabiri wa mvua mzuri — Iringa msimu 2025/26</div>
+            <div class="rrp">✅ Mkulima ana uzoefu wa miaka 7 ya kilimo cha mahindi</div>
+            <div class="rrp">⚠️ Hatari ndogo: mvua inaweza kuchelewa wiki 1-2 (Open-Meteo)</div>
+          </div>
+        </div>
+        <div class="rdp-footer-doc">
+          <div class="rdp-footer-logos">
+            <span class="rdp-bank">🏦 CRDB Bank</span>
+            <span class="rdp-bank">🏦 NMB Bank</span>
+            <span class="rdp-bank">🏦 Equity Bank</span>
+          </div>
+          <div class="rdp-footer-sign">
+            <div class="rdp-sign-line">Imezalishwa na KilimoTZ AI · <span id="reportDate"></span></div>
+            <div class="rdp-sign-num">Nambari ya Ripoti: KTZ-2026-IR-0847</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:1rem">
+      <button onclick="window.print()" class="btn-primary" style="margin-right:1rem">🖨️ Chapisha Mfano Huu</button>
+      <button onclick="toggleSample()" class="btn-outline-sm">✕ Funga</button>
+    </div>
+  </div>
+
+  <!-- FOMU YA RIPOTI -->
+  <div class="report-layout">
+    <div class="report-form-card">
+      <div class="form-section-title">👤 Taarifa za Mkulima</div>
+      <form id="reportForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Jina Kamili *</label>
+            <input type="text" name="jina" required placeholder="Mfano: Juma Hassan Mwangi">
+          </div>
+          <div class="form-group">
+            <label>Mkoa *</label>
+            <select name="mkoa" required>
+              <option value="">-- Chagua --</option>
+              <option>Arusha</option><option>Dar es Salaam</option>
+              <option>Dodoma</option><option>Iringa</option>
+              <option>Mbeya</option><option>Morogoro</option>
+              <option>Mwanza</option><option>Njombe</option>
+              <option>Ruvuma</option><option>Tanga</option>
+              <option>Nyingine</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-section-title">🌾 Taarifa za Shamba</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Aina ya Zao Kuu *</label>
+            <select name="zao" required>
+              <option value="">-- Chagua --</option>
+              <option>Mahindi</option><option>Mpunga</option>
+              <option>Maharage</option><option>Nyanya</option>
+              <option>Viazi</option><option>Ndizi</option>
+              <option>Kahawa</option><option>Pamba</option>
+              <option>Alizeti</option><option>Mchanganyiko</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ukubwa wa Shamba (Ekari) *</label>
+            <input type="number" name="ekari" required min="0.5" max="500" step="0.5" placeholder="Mfano: 2.5">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Aina ya Umwagiliaji</label>
+            <select name="umwagiliaji">
+              <option>Mvua ya asili tu</option>
+              <option>Umwagiliaji wa mfereji</option>
+              <option>Umwagiliaji wa matone</option>
+              <option>Mseto (mvua + mfereji)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mavuno ya Mwaka Uliopita (tani/ekari)</label>
+            <input type="number" name="mavuno_iliyopita" step="0.1" placeholder="Mfano: 1.5">
+          </div>
+        </div>
+        <div class="form-section-title">💰 Gharama Unazotarajia</div>
+        <div class="form-row">
+          <div class="form-group"><label>Gharama ya Mbegu (TZS)</label><input type="number" name="gharama_mbegu" placeholder="Mfano: 150000"></div>
+          <div class="form-group"><label>Gharama ya Mbolea (TZS)</label><input type="number" name="gharama_mbolea" placeholder="Mfano: 800000"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Gharama ya Dawa (TZS)</label><input type="number" name="gharama_dawa" placeholder="Mfano: 200000"></div>
+          <div class="form-group"><label>Gharama ya Kulima/Kuvuna (TZS)</label><input type="number" name="gharama_kazi" placeholder="Mfano: 500000"></div>
+        </div>
+        <div class="form-section-title">🏦 Ombi la Mkopo</div>
+        <div class="form-row">
+          <div class="form-group"><label>Kiasi cha Mkopo Unaoomba (TZS)</label><input type="number" name="mkopo_kiasi" placeholder="Mfano: 2000000"></div>
+          <div class="form-group"><label>Lengo la Mkopo</label>
+            <select name="mkopo_lengo">
+              <option>Kununua mbolea na mbegu</option>
+              <option>Kulipa gharama za kulima</option>
+              <option>Kununua zana za kilimo</option>
+              <option>Kupanua shamba</option>
+              <option>Zote kwa pamoja</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Taarifa Nyingine</label>
+          <textarea name="maelezo_zaidi" rows="3" placeholder="Eleza zaidi kuhusu shamba lako, uzoefu wako wa kilimo, n.k."></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width" id="reportBtn">📊 Tengeneza Ripoti ya Mkopo</button>
+      </form>
+    </div>
+
+    <div class="report-output-card" id="reportOutput">
+      <div id="reportPlaceholder" class="result-placeholder">
+        <div style="font-size:3rem;margin-bottom:1rem;">📄</div>
+        <div style="color:#999;font-size:0.9rem;">Ripoti yako rasmi ya kiuchumi itaonekana hapa</div>
+        <div style="margin-top:2rem;padding:1rem;background:#f9f5ec;border-radius:12px;text-align:left;">
+          <div style="font-weight:600;color:#2d6a35;margin-bottom:0.5rem;font-size:0.85rem;">✅ Ripoti hii inakubaliwa na:</div>
+          <div style="font-size:0.8rem;color:#555;line-height:2;">🏦 CRDB Bank · NMB Bank · Equity Bank<br>📋 Taasisi za Microfinance · SACCOS</div>
+        </div>
+      </div>
+      <div id="reportLoading" style="display:none;text-align:center;padding:3rem;">
+        <div class="spinner"></div>
+        <div style="color:#555;margin-top:1rem;font-size:0.9rem;">AI inatengeneza ripoti yako...</div>
+      </div>
+      <div id="reportContent" style="display:none;">
+        <div class="report-doc-header">
+          <div class="report-doc-logo">🌿 KilimoTZ AI</div>
+          <div class="report-doc-badge">Imeidhinishwa na AI ✓</div>
+        </div>
+        <div class="report-doc-body" id="reportDocBody"></div>
+        <div class="report-actions">
+          <button onclick="window.print()" class="btn-primary-sm">🖨️ Chapisha / PDF</button>
+          <a href="/chat" class="btn-outline-sm">💬 Uliza Maswali</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+<script src="/js/ripoti.js"></script>
+<script>
+document.getElementById('reportDate').textContent = new Date().toLocaleDateString('sw-TZ',{year:'numeric',month:'long',day:'numeric'});
+function toggleSample(){
+  var s=document.getElementById('sampleReport');
+  s.style.display=s.style.display==='none'?'block':'none';
+  if(s.style.display==='block') s.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>

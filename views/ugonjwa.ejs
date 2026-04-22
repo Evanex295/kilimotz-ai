@@ -1,0 +1,208 @@
+<%- include('partials/header', {title:'Utambuzi wa Magonjwa', page:'ugonjwa'}) %>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>🔬 Daktari wa <span class="gold">Mimea</span></h1>
+    <p>Piga picha ya mmea wako au eleza dalili. AI itabainisha tatizo na kutoa tiba sahihi kwa Kiswahili.</p>
+  </div>
+
+  <!-- SAMPLE MAGONJWA -->
+  <div class="magonjwa-samples">
+    <h3 class="samples-title">📚 Magonjwa ya Kawaida Tanzania — Bonyeza kuona dalili</h3>
+    <div class="samples-grid">
+
+      <div class="sample-card" onclick="fillDisease('Mahindi','Gray Leaf Spot - Ukungu wa Mahindi','Mistari ya kahawia-kijivu kwenye majani, majani yanabadilika rangi na kukauka kuanzia ncha')">
+        <div class="sample-img-wrap">
+          <img src="/images/magonjwa_mahindi2.jpg" alt="Gray Leaf Spot - Mahindi">
+          <div class="sample-severity high">⚠️ Hatari</div>
+        </div>
+        <div class="sample-body">
+          <div class="sample-name">Gray Leaf Spot</div>
+          <div class="sample-zao">🌽 Mahindi</div>
+          <div class="sample-dalili">Mistari ya kahawia kwenye majani, kukauka</div>
+          <div class="sample-hint">Bonyeza kujaza fomu →</div>
+        </div>
+      </div>
+
+      <div class="sample-card" onclick="fillDisease('Mahindi','Kuvu wa Punje - Corn Smut','Punje za mahindi zimebadilika kuwa mabonyeza makubwa ya kijivu-nyeusi yanayovunjika na kutoa unga mweusi')">
+        <div class="sample-img-wrap">
+          <img src="/images/magonjwa_mahindi1.jpg" alt="Corn Smut - Mahindi">
+          <div class="sample-severity high">🚨 Hatari Sana</div>
+        </div>
+        <div class="sample-body">
+          <div class="sample-name">Corn Smut (Kuvu)</div>
+          <div class="sample-zao">🌽 Mahindi</div>
+          <div class="sample-dalili">Punje kubwa za kijivu-nyeusi, unga mweusi</div>
+          <div class="sample-hint">Bonyeza kujaza fomu →</div>
+        </div>
+      </div>
+
+      <div class="sample-card" onclick="fillDisease('Mpunga','Blast ya Mpunga - Rice Blast','Punje za mpunga zimebadilika rangi kuwa nyekundu-kahawia, mmea hauzai vizuri, punje zinaoza')">
+        <div class="sample-img-wrap">
+          <img src="/images/magonjwa_mpunga.jpg" alt="Magonjwa ya Mpunga">
+          <div class="sample-severity high">⚠️ Hatari Sana</div>
+        </div>
+        <div class="sample-body">
+          <div class="sample-name">Rice Blast / Kuoza</div>
+          <div class="sample-zao">🌾 Mpunga</div>
+          <div class="sample-dalili">Punje nyekundu-kahawia, mmea hauzai</div>
+          <div class="sample-hint">Bonyeza kujaza fomu →</div>
+        </div>
+      </div>
+
+      <div class="sample-card" onclick="fillDisease('Nyanya','Leaf Mottling - Ugonjwa wa Majani ya Nyanya','Majani yana madoa meupe na rangi iliyofifia, dalili za ukosefu wa virutubisho au ugonjwa wa viral')">
+        <div class="sample-img-wrap">
+          <img src="/images/magonjwa_nyanya2.jpg" alt="Leaf Mottling - Nyanya majani">
+          <div class="sample-severity medium">⚡ Wastani</div>
+        </div>
+        <div class="sample-body">
+          <div class="sample-name">Leaf Mottling / Viral</div>
+          <div class="sample-zao">🍅 Nyanya</div>
+          <div class="sample-dalili">Majani meupe yaliyofifia, rangi mbaya</div>
+          <div class="sample-hint">Bonyeza kujaza fomu →</div>
+        </div>
+      </div>
+
+      <div class="sample-card" onclick="fillDisease('Nyanya','Blossom End Rot - Kuoza kwa Ncha ya Tunda','Sehemu ya chini ya tunda la nyanya imegeuka kahawia-nyeusi na kuoza, tunda halikui vizuri')">
+        <div class="sample-img-wrap">
+          <img src="/images/magonjwa_nyanya1.jpg" alt="Blossom End Rot - Nyanya tunda">
+          <div class="sample-severity high">⚠️ Hatari</div>
+        </div>
+        <div class="sample-body">
+          <div class="sample-name">Blossom End Rot</div>
+          <div class="sample-zao">🍅 Nyanya</div>
+          <div class="sample-dalili">Ncha ya tunda imeoza kahawia-nyeusi</div>
+          <div class="sample-hint">Bonyeza kujaza fomu →</div>
+        </div>
+      </div>
+
+      <div class="sample-card" onclick="fillDisease('Parachichi','Ugonjwa wa Parachichi - Anthracnose','Matunda ya parachichi yana madoa meusi yanayoenea, matunda yanaoza kabla ya kuiva')">
+        <div class="sample-img-wrap">
+          <img src="/images/magonjwa_parachichi1.jpg" alt="Magonjwa ya Parachichi 1">
+          <div class="sample-severity medium">⚡ Wastani</div>
+        </div>
+        <div class="sample-body">
+          <div class="sample-name">Parachichi — Anthracnose</div>
+          <div class="sample-zao">🥑 Parachichi</div>
+          <div class="sample-dalili">Madoa meusi, tunda linaoza mapema</div>
+          <div class="sample-hint">Bonyeza kujaza fomu →</div>
+        </div>
+      </div>
+
+      <div class="sample-card" onclick="fillDisease('Parachichi','Ugonjwa wa Parachichi - Phytophthora Root Rot','Matunda ya parachichi yamezagaa majani machafu, mishipa ya tunda haionekani vizuri, kuoza polepole')">
+        <div class="sample-img-wrap">
+          <img src="/images/magonjwa_parachichi2.jpg" alt="Magonjwa ya Parachichi 2">
+          <div class="sample-severity high">⚠️ Hatari</div>
+        </div>
+        <div class="sample-body">
+          <div class="sample-name">Parachichi — Kuoza</div>
+          <div class="sample-zao">🥑 Parachichi</div>
+          <div class="sample-dalili">Matunda yenye madoa, kuoza polepole</div>
+          <div class="sample-hint">Bonyeza kujaza fomu →</div>
+        </div>
+      </div>
+
+      <div class="sample-card" onclick="fillDisease('Mahindi','Fall Armyworm - Viwavi Waharibifu','Viwavi wanaokula majani ya mahindi, mashimo kwenye majani mapya, kinyesi cheusi kidogo kwenye mmea')">
+        <div class="sample-img-wrap" style="background:#1a3a1f;display:flex;align-items:center;justify-content:center;height:140px">
+          <div style="font-size:4rem">🐛</div>
+          <div class="sample-severity high">🚨 Dharura</div>
+        </div>
+        <div class="sample-body">
+          <div class="sample-name">Fall Armyworm</div>
+          <div class="sample-zao">🌽 Mahindi</div>
+          <div class="sample-dalili">Viwavi, mashimo kwenye majani mapya</div>
+          <div class="sample-hint">Bonyeza kujaza fomu →</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="disease-layout">
+    <div class="disease-form-card">
+      <h3>📋 Taarifa za Mmea</h3>
+      <form id="diseaseForm">
+        <div class="form-group">
+          <label>Aina ya Zao *</label>
+          <select name="zao" id="zao" required>
+            <option value="">-- Chagua zao --</option>
+            <option value="Mahindi">🌽 Mahindi</option>
+            <option value="Mpunga">🌾 Mpunga</option>
+            <option value="Maharage">🫘 Maharage</option>
+            <option value="Nyanya">🍅 Nyanya</option>
+            <option value="Parachichi">🥑 Parachichi</option>
+            <option value="Viazi">🥔 Viazi</option>
+            <option value="Ndizi">🍌 Ndizi</option>
+            <option value="Kahawa">☕ Kahawa</option>
+            <option value="Pamba">🌿 Pamba</option>
+            <option value="Alizeti">🌻 Alizeti</option>
+            <option value="Nyingine">Nyingine</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mkoa</label>
+          <select name="mkoa" id="mkoa">
+            <option value="Tanzania">-- Chagua mkoa --</option>
+            <option>Arusha</option><option>Dar es Salaam</option>
+            <option>Dodoma</option><option>Iringa</option>
+            <option>Kagera</option><option>Kilimanjaro</option>
+            <option>Mbeya</option><option>Morogoro</option>
+            <option>Mwanza</option><option>Njombe</option>
+            <option>Ruvuma</option><option>Tanga</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Eleza Dalili Unazoziona</label>
+          <textarea name="dalili" id="dalili" rows="4" placeholder="Mfano: Majani yanageuka njano kuanzia ncha, kisha kukauka..."></textarea>
+        </div>
+        <div class="voice-input-box">
+          <button type="button" class="voice-btn" id="voiceDaliliBtn" onclick="startVoiceDalili()">🎤 Ongea Badala ya Kuandika</button>
+          <div class="voice-status" id="voiceDaliliStatus"></div>
+        </div>
+        <div class="form-group">
+          <label>Piga au Pakia Picha ya Mmea</label>
+          <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">📸</div>
+            <div class="upload-text">Bonyeza kupakia picha yako</div>
+            <div class="upload-hint">PNG, JPG hadi 10MB</div>
+            <input type="file" id="fileInput" name="picha" accept="image/*" style="display:none" onchange="previewImage(event)">
+          </div>
+          <div id="imagePreview" style="display:none;margin-top:1rem;text-align:center;">
+            <img id="previewImg" style="max-width:100%;max-height:200px;border-radius:12px;border:2px solid #4caf50;">
+            <button type="button" onclick="clearImage()" style="display:block;margin:8px auto 0;background:none;border:none;color:#999;cursor:pointer;font-size:0.8rem;">Ondoa picha</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary full-width" id="analyzeBtn">🔬 Chunguza Sasa</button>
+      </form>
+    </div>
+
+    <div class="disease-result-card" id="resultCard">
+      <div class="result-placeholder" id="resultPlaceholder">
+        <div style="font-size:3rem;margin-bottom:1rem;">🌿</div>
+        <div style="color:rgba(255,255,255,0.4);font-size:0.9rem;">Matokeo ya uchambuzi yataonekana hapa</div>
+      </div>
+      <div id="resultContent" style="display:none;">
+        <div class="result-header">
+          <div class="result-badge">✅ Uchambuzi Umekamilika</div>
+          <div class="result-zao" id="resultZao"></div>
+        </div>
+        <div class="result-body" id="resultBody"></div>
+        <div class="result-actions">
+          <a href="/chat" class="btn-outline-sm">💬 Uliza Zaidi</a>
+          <button onclick="window.print()" class="btn-outline-sm">🖨️ Chapisha</button>
+          <button onclick="speakResult()" class="btn-outline-sm">🔊 Sikiliza</button>
+        </div>
+      </div>
+      <div id="resultLoading" style="display:none;text-align:center;padding:3rem;">
+        <div class="spinner"></div>
+        <div style="color:rgba(255,255,255,0.6);margin-top:1rem;font-size:0.9rem;">AI inachunguza mmea wako...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+<script src="/js/voice.js"></script>
+<script src="/js/ugonjwa.js"></script>
+</body>
+</html>

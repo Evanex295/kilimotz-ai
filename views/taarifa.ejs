@@ -1,0 +1,168 @@
+<%- include('partials/header', {title:'Mfumo wa Taarifa', page:'taarifa'}) %>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>🔔 Mfumo wa <span class="gold">Taarifa</span></h1>
+    <p>Jaza taarifa zako ili upate arifa za kila siku — hali ya hewa, tahadhari za mazao, majukumu ya shamba, na matishio ya magonjwa.</p>
+  </div>
+
+  <div class="taarifa-layout">
+    <!-- SETUP FORM -->
+    <div class="taarifa-form-card">
+      <h3>⚙️ Sanidi Mfumo Wako wa Taarifa</h3>
+
+      <div class="form-section-title">👤 Taarifa Zako za Msingi</div>
+      <div class="form-group">
+        <label>Jina lako *</label>
+        <input type="text" id="t_jina" placeholder="Mfano: Hassan Juma">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Mkoa *</label>
+          <select id="t_mkoa">
+            <option value="Mbeya">Mbeya</option>
+            <option value="Iringa">Iringa</option>
+            <option value="Njombe">Njombe</option>
+            <option value="Morogoro">Morogoro</option>
+            <option value="Arusha">Arusha</option>
+            <option value="Dodoma">Dodoma</option>
+            <option value="Mwanza">Mwanza</option>
+            <option value="Dar es Salaam">Dar es Salaam</option>
+            <option value="Tanga">Tanga</option>
+            <option value="Ruvuma">Ruvuma</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Zao Lako Kuu</label>
+          <select id="t_zao">
+            <option>Mahindi</option><option>Mpunga</option>
+            <option>Maharage</option><option>Nyanya</option>
+            <option>Viazi</option><option>Mchanganyiko</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-title">🔔 Aina za Taarifa Unazotaka</div>
+      <div class="taarifa-checkboxes">
+        <label class="tcheck"><input type="checkbox" id="tc_hewa" checked> 🌡️ Hali ya hewa ya kila siku (joto, mvua, unyevu)</label>
+        <label class="tcheck"><input type="checkbox" id="tc_mvua" checked> 🌧️ Tahadhari ya mvua kubwa au ukame</label>
+        <label class="tcheck"><input type="checkbox" id="tc_ugonjwa" checked> 🔬 Tahadhari ya magonjwa ya mazao</label>
+        <label class="tcheck"><input type="checkbox" id="tc_majukumu" checked> 📅 Majukumu ya shamba (wakati wa kupanda, mbolea, n.k.)</label>
+        <label class="tcheck"><input type="checkbox" id="tc_soko"> 💰 Bei za masoko ya karibu</label>
+        <label class="tcheck"><input type="checkbox" id="tc_tishio"> ⚠️ Matishio — viwavi, wadudu, upepo mkali</label>
+        <label class="tcheck"><input type="checkbox" id="tc_mkopo"> 🏦 Arifa za mikopo na masharti ya benki</label>
+      </div>
+
+      <div class="form-section-title">⏰ Wakati wa Kupokea Taarifa</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Wakati wa Asubuhi</label>
+          <select id="t_wakati_asubuhi">
+            <option>Saa 1 Asubuhi (6:00)</option>
+            <option>Saa 2 Asubuhi (7:00)</option>
+            <option selected>Saa 3 Asubuhi (8:00)</option>
+            <option>Saa 4 Asubuhi (9:00)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Wakati wa Jioni (taarifa ya pili)</label>
+          <select id="t_wakati_jioni">
+            <option>Saa 12 Mchana (17:00)</option>
+            <option selected>Saa 1 Jioni (18:00)</option>
+            <option>Saa 2 Jioni (19:00)</option>
+            <option>Hapana taarifa ya jioni</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-title">📱 Jinsi ya Kupokea Taarifa</div>
+      <div class="taarifa-checkboxes">
+        <label class="tcheck"><input type="checkbox" id="tm_browser" checked> 🌐 Kwenye mfumo huu (browser notifications)</label>
+        <label class="tcheck"><input type="checkbox" id="tm_whatsapp"> 📱 WhatsApp (siku zijazo)</label>
+        <label class="tcheck"><input type="checkbox" id="tm_sms"> 💬 SMS (siku zijazo)</label>
+      </div>
+
+      <button class="btn-primary full-width" onclick="saveTaarifa()" style="margin-top:1.5rem">
+        🔔 Washa Mfumo wa Taarifa
+      </button>
+    </div>
+
+    <!-- PREVIEW / DASHBOARD -->
+    <div class="taarifa-preview-card">
+      <div class="tp-header">
+        <h3>📋 Taarifa za Leo</h3>
+        <div class="tp-status" id="tpStatus">
+          <span class="tp-dot inactive"></span> Haujasanidiwa
+        </div>
+      </div>
+
+      <!-- TODAY'S NOTIFICATIONS PREVIEW -->
+      <div class="notif-list" id="notifList">
+        <div class="notif-empty">
+          <div style="font-size:2.5rem;margin-bottom:0.8rem">🔔</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:0.88rem">Sanidi mfumo wako kushoto — taarifa za leo zitaonekana hapa</div>
+        </div>
+      </div>
+
+      <!-- WEEKLY SCHEDULE -->
+      <div class="week-schedule" id="weekSchedule" style="display:none">
+        <div class="ws-title">📅 Ratiba ya Wiki</div>
+        <div class="ws-grid" id="wsGrid"></div>
+      </div>
+
+      <div class="taarifa-links" style="margin-top:1.5rem">
+        <a href="/hewa" class="tp-link-btn">🌤️ Hali ya Hewa Sasa</a>
+        <a href="/chat" class="tp-link-btn">💬 Uliza AI</a>
+        <a href="/shamba" class="tp-link-btn">🌾 Shamba Langu</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAMPLE NOTIFICATIONS -->
+  <div class="sample-notifs-section">
+    <h3 class="section-h2" style="margin-bottom:1.5rem">📱 Mifano ya Taarifa Utakazopokea</h3>
+    <div class="sample-notifs-grid">
+      <div class="sn-card green">
+        <div class="sn-time">🕗 Saa 3 Asubuhi · Leo</div>
+        <div class="sn-title">☀️ Hali ya Hewa — Mbeya</div>
+        <div class="sn-body">Joto la leo: 24°C. Mvua: 0mm. Uwezekano wa mvua: 15%. Hali nzuri sana kwa kulima na kupulizia dawa asubuhi.</div>
+        <div class="sn-action">→ Angalia hali ya hewa kamili</div>
+      </div>
+      <div class="sn-card red">
+        <div class="sn-time">🚨 Tahadhari · Jana usiku</div>
+        <div class="sn-title">⚠️ Mvua Kubwa Inakuja!</div>
+        <div class="sn-body">Utabiri: mvua nzito 25mm kesho asubuhi. USIPULIZIE dawa leo jioni. Hakikisha mifereji ya maji inafanya kazi. Chunguza mmea wa mahindi mapema asubuhi.</div>
+        <div class="sn-action">→ Angalia utabiri wa siku 7</div>
+      </div>
+      <div class="sn-card orange">
+        <div class="sn-time">🔬 Tahadhari · Wiki hii</div>
+        <div class="sn-title">🐛 Hatari ya Fall Armyworm</div>
+        <div class="sn-body">Taarifa za TARI: Fall Armyworm imeripotiwa Iringa na Mbeya. Angalia majani mapya ya mahindi kwa mashimo. Dawa: Emamectin Benzoate ml 10/lita 20.</div>
+        <div class="sn-action">→ Chunguza ugonjwa sasa</div>
+      </div>
+      <div class="sn-card blue">
+        <div class="sn-time">📅 Ratiba · Majukumu</div>
+        <div class="sn-title">🧪 Wakati wa Kuweka Mbolea ya Pili!</div>
+        <div class="sn-body">Mahindi yako yana wiki 6 sasa — ni wakati wa CAN kg 45/ekari (top dressing). Bei ya CAN soko la Mbeya: TZS 2,100/kg. Jumla: TZS 315,000 kwa ekari 3.</div>
+        <div class="sn-action">→ Uliza AI ushauri zaidi</div>
+      </div>
+      <div class="sn-card gold">
+        <div class="sn-time">💰 Soko · Wiki hii</div>
+        <div class="sn-title">📈 Bei ya Mahindi Imepanda!</div>
+        <div class="sn-body">Bei ya mahindi Mbeya: TZS 720/kg (imeongezeka kutoka 580). Soko bora: Soweto Market. Usala hadi bei iwe juu zaidi — utabiri: bei itaendelea kupanda wiki 2.</div>
+        <div class="sn-action">→ Jifunze zaidi kuhusu masoko</div>
+      </div>
+      <div class="sn-card teal">
+        <div class="sn-time">🌅 Asubuhi · Kila siku</div>
+        <div class="sn-title">📊 Muhtasari wa Shamba Lako</div>
+        <div class="sn-body">Habari Hassan! Shamba lako la Iringa liko vizuri. Wiki 8 tangu kupanda. Mavuno yanatarajiwa wiki 12 zijazo. Hali ya udongo: nzuri. Mvua wiki hii: 8mm tu — fikiria umwagiliaji.</div>
+        <div class="sn-action">→ Angalia data zote za shamba</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+<script src="/js/taarifa.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<%- include('partials/header', {title:'Hali ya Hewa', page:'hewa'}) %>
+
+<div class="page-wrap">
+
+  <!-- LOCATION BAR -->
+  <div class="hewa-top-bar">
+    <div class="location-controls">
+      <span class="loc-icon">📍</span>
+      <span id="locationName">Mbeya, Tanzania</span>
+      <select id="mkoa-select" class="mkoa-dropdown" onchange="changeMkoa(this.value)">
+        <option value="">-- Badilisha Mkoa --</option>
+        <option value="Mbeya" selected>Mbeya</option>
+        <option value="Iringa">Iringa</option>
+        <option value="Njombe">Njombe</option>
+        <option value="Morogoro">Morogoro</option>
+        <option value="Arusha">Arusha</option>
+        <option value="Dodoma">Dodoma</option>
+        <option value="Dar es Salaam">Dar es Salaam</option>
+        <option value="Mwanza">Mwanza</option>
+        <option value="Tanga">Tanga</option>
+        <option value="Ruvuma">Ruvuma</option>
+      </select>
+      <button class="loc-detect-btn" onclick="detectLocation()">📡 Gundua Mahali Pangu</button>
+    </div>
+  </div>
+
+  <!-- WEATHER HERO — SLIDESHOW ONLY, NO OVERLAP -->
+  <div class="hewa-hero-new">
+
+    <!-- LEFT: Slideshow with weather overlay -->
+    <div class="hewa-slideshow-wrap">
+      <div class="hewa-slideshow" id="hewaSlidehow">
+        <div class="slide active" style="background-image:url('https://images.pexels.com/photos/1483880/pexels-photo-1483880.jpeg?w=900')"></div>
+        <div class="slide" style="background-image:url('https://images.pexels.com/photos/440731/pexels-photo-440731.jpeg?w=900')"></div>
+        <div class="slide" style="background-image:url('https://images.pexels.com/photos/2132180/pexels-photo-2132180.jpeg?w=900')"></div>
+        <div class="slide" style="background-image:url('https://images.pexels.com/photos/974314/pexels-photo-974314.jpeg?w=900')"></div>
+        <div class="slide" style="background-image:url('https://images.pexels.com/photos/235725/pexels-photo-235725.jpeg?w=900')"></div>
+      </div>
+      <div class="hewa-overlay">
+        <div id="currentWeather">
+          <div style="text-align:center;padding:2rem">
+            <div class="spinner" style="border-color:rgba(255,255,255,0.3);border-top-color:white;width:36px;height:36px;margin:0 auto"></div>
+            <p style="color:rgba(255,255,255,0.8);margin-top:1rem;font-size:0.9rem">Inapakia hali ya hewa...</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-dots" id="slideDots"></div>
+    </div>
+
+    <!-- RIGHT: AI advice card ONLY — no mazao slider here -->
+    <div class="hewa-right-col">
+      <div class="ai-weather-card" style="height:100%">
+        <div class="ai-card-header">
+          <span>🌱</span>
+          <span>Ushauri wa KilimoTZ AI — Leo</span>
+        </div>
+        <div class="ai-card-body" id="aiWeatherBody">
+          <div class="spinner" style="width:24px;height:24px;border-width:2px;margin:2rem auto;display:block"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAZAO STRIP — COMPLETELY SEPARATE, BELOW HERO -->
+  <div class="mazao-strip-section">
+    <h4 class="mazao-strip-title">🌾 Mazao Tanzania</h4>
+    <div class="mazao-strip-grid">
+      <div class="mstrip-card">
+        <img src="https://images.pexels.com/photos/547263/pexels-photo-547263.jpeg?w=300" alt="Mahindi" onerror="this.parentElement.style.background='#2d6a35'">
+        <div class="mstrip-label">🌽 Mahindi</div>
+      </div>
+      <div class="mstrip-card">
+        <img src="/images/mpunga.jpg" alt="Mpunga" onerror="this.parentElement.style.background='#2d6a35'">
+        <div class="mstrip-label">🌾 Mpunga</div>
+      </div>
+      <div class="mstrip-card">
+        <img src="/images/nyanya.jpg" alt="Nyanya" onerror="this.parentElement.style.background='#2d6a35'">
+        <div class="mstrip-label">🍅 Nyanya</div>
+      </div>
+      <div class="mstrip-card">
+        <img src="/images/maharage.jpg" alt="Maharage" onerror="this.parentElement.style.background='#2d6a35'">
+        <div class="mstrip-label">🫘 Maharage</div>
+      </div>
+      <div class="mstrip-card">
+        <img src="https://images.pexels.com/photos/144248/potatoes-vegetables-erdfrucht-bio-144248.jpeg?w=300" alt="Viazi" onerror="this.parentElement.style.background='#2d6a35'">
+        <div class="mstrip-label">🥔 Viazi</div>
+      </div>
+      <div class="mstrip-card">
+        <img src="/images/mazomapya.jpg" alt="Kilimo" onerror="this.parentElement.style.background='#2d6a35'">
+        <div class="mstrip-label">🌿 Kilimo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UTABIRI SIKU 7 — COMPLETELY SEPARATE SECTION -->
+  <div class="forecast-section">
+    <h3 class="section-heading">📅 Utabiri wa Siku 7 Zijazo</h3>
+    <div class="forecast-grid" id="forecastGrid">
+      <div class="forecast-loading">Inapakia utabiri...</div>
+    </div>
+  </div>
+
+  <!-- MAELEZO YA KINA -->
+  <h3 class="section-heading">📊 Maelezo ya Kina ya Hali ya Hewa</h3>
+  <div class="hewa-details-grid">
+    <div class="detail-card">
+      <div class="detail-icon">💧</div>
+      <div class="detail-label">Unyevu wa Hewa</div>
+      <div class="detail-value" id="humidityVal">--</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">💨</div>
+      <div class="detail-label">Kasi ya Upepo</div>
+      <div class="detail-value" id="windVal">--</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">🌧️</div>
+      <div class="detail-label">Mvua Leo</div>
+      <div class="detail-value" id="rainVal">--</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">☁️</div>
+      <div class="detail-label">Mawingu</div>
+      <div class="detail-value" id="cloudVal">--</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">🌡️</div>
+      <div class="detail-label">Hali ya Joto</div>
+      <div class="detail-value" id="feelsVal">--</div>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon">🌱</div>
+      <div class="detail-label">Hali ya Kilimo</div>
+      <div class="detail-value" id="farmVal" style="font-size:0.88rem">--</div>
+    </div>
+  </div>
+
+  <div class="tma-notice">
+    <div class="tma-icon">ℹ️</div>
+    <div><strong>Kuhusu Data:</strong> KilimoTZ AI inatumia Open-Meteo — data za hali ya hewa za kimataifa zenye usahihi wa hali ya juu kwa Afrika Mashariki. Tunaendelea kufanya mazungumzo na <strong>TMA</strong> kwa ushirikiano rasmi wa data za ndani za Tanzania.</div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+<script src="/js/hewa.js"></script>
+</body>
+</html>
